@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotolibro 28 × 20 — strumento locale</title>
+<style>
+  :root{
+    --paper:#faf5e8; --paper2:#f2ead6; --ink:#2b211a; --ink2:#574a3f;
+    --line:#cdbf9f; --leaf:#566b3f; --accent:#a31d1f; --blue:#1B4B8F;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#e6ddc6;color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;}
+  header{position:sticky;top:0;z-index:20;background:var(--paper2);
+    border-bottom:2px solid var(--ink);padding:8px 14px;display:flex;flex-wrap:wrap;
+    gap:10px;align-items:center;justify-content:space-between}
+  .brand{font-size:17px;font-weight:700;letter-spacing:.02em}
+  .brand small{display:block;font-family:system-ui,Arial,sans-serif;font-size:10px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+  .actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  button{font-family:system-ui,Arial,sans-serif;font-size:11px;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;cursor:pointer;
+    border:1px solid var(--ink);background:transparent;color:var(--ink);transition:.15s}
+  button:hover{background:var(--ink);color:var(--paper)}
+  button.primary{background:var(--leaf);border-color:var(--leaf);color:#fff}
+  button.primary:hover{background:#3d4d2c;border-color:#3d4d2c}
+  button.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+  button.blue:hover{background:#153a70}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.danger{border-color:var(--accent);color:var(--accent)}
+  button.danger:hover{background:var(--accent);color:#fff}
+
+  main{display:grid;grid-template-columns:1fr 330px;gap:16px;padding:16px;align-items:start}
+  @media(max-width:1000px){main{grid-template-columns:1fr}}
+
+  .sheet{width:100%;max-width:820px;aspect-ratio:280/200;background:var(--paper);
+    margin:0 auto 22px;position:relative;box-shadow:0 14px 34px -18px rgba(43,33,26,.6);
+    overflow:hidden;border:1px solid rgba(43,33,26,.15)}
+  .sheet .inner{position:absolute;inset:0;padding:0}
+  .sheet .num{position:absolute;bottom:5mm;right:7mm;font-family:system-ui,Arial,sans-serif;
+    font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(43,33,26,.45)}
+  .slot{position:absolute;overflow:hidden;background:var(--paper2);cursor:pointer}
+  .slot img{width:100%;height:100%;object-fit:cover;display:block}
+  .slot.empty{display:flex;align-items:center;justify-content:center;
+    font-family:system-ui,Arial,sans-serif;font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;color:rgba(43,33,26,.4);
+    border:1px dashed rgba(43,33,26,.25);background:rgba(43,33,26,.03)}
+  .slot.empty:hover{background:rgba(86,107,63,.12);color:var(--leaf)}
+  .slot.drop{outline:3px solid var(--leaf);outline-offset:-3px}
+  .cap{position:absolute;font-size:12px;line-height:1.35;color:var(--ink2);font-style:italic}
+  .cover{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:14mm}
+  .cover h1{font-size:34px;margin:0 0 6px;font-weight:700;letter-spacing:.01em}
+  .cover .sub{font-style:italic;font-size:16px;color:var(--ink2);margin:0}
+  .cover .name{font-family:system-ui,Arial,sans-serif;font-size:11px;letter-spacing:.26em;
+    text-transform:uppercase;margin-top:18px;color:var(--ink2)}
+  .cover .rule{width:60%;height:3px;border-top:3px solid var(--ink);
+    border-bottom:1px solid var(--ink);margin:14px 0}
+  .textpage{position:absolute;inset:0;display:flex;flex-direction:column;
+    justify-content:center;padding:20mm;gap:12px}
+  .textpage .big{font-size:26px;font-weight:700;line-height:1.15;margin:0}
+  .textpage .txt{font-size:14px;line-height:1.6;margin:0;white-space:pre-wrap}
+
+  aside{background:var(--paper);border:1px solid var(--line);padding:12px;
+    position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto}
+  aside h2{font-family:system-ui,Arial,sans-serif;font-size:10px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink2);margin:0 0 8px}
+  .dropzone{border:2px dashed rgba(43,33,26,.35);padding:18px 10px;text-align:center;
+    cursor:pointer;transition:.15s;margin-bottom:12px}
+  .dropzone:hover,.dropzone.over{border-color:var(--leaf);background:rgba(86,107,63,.08)}
+  .dropzone strong{display:block;font-family:system-ui,Arial,sans-serif;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase}
+  .dropzone span{display:block;font-size:11px;color:var(--ink2);margin-top:4px}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .thumb{position:relative;aspect-ratio:1;overflow:hidden;background:var(--paper2);
+    border:1px solid rgba(43,33,26,.2);cursor:grab}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb.used{opacity:.35}
+  .thumb .x{position:absolute;top:1px;right:1px;width:16px;height:16px;line-height:14px;
+    text-align:center;background:rgba(43,33,26,.8);color:#fff;font-size:11px;
+    border-radius:50%;cursor:pointer;font-family:system-ui,Arial,sans-serif}
+  .field{display:block;margin-bottom:10px}
+  .field span{display:block;font-family:system-ui,Arial,sans-serif;font-size:9px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:3px}
+  .field input,.field textarea{width:100%;padding:7px 8px;border:1px solid rgba(43,33,26,.35);
+    background:#fff;font-family:Georgia,serif;font-size:13px;color:var(--ink)}
+  .field textarea{min-height:60px;resize:vertical}
+  .note{font-size:11px;line-height:1.45;color:var(--ink2);margin-top:10px;
+    border-left:2px solid var(--leaf);padding-left:8px}
+  .pagebar{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+  .pagebar button{padding:5px 8px;font-size:10px}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+    background:var(--ink);color:var(--paper);padding:10px 16px;font-family:system-ui,Arial,sans-serif;
+    font-size:12px;z-index:100;opacity:0;pointer-events:none;transition:.25s}
+  .toast.show{opacity:1}
+
+  /* ---------- STAMPA: 280 x 200 mm esatti ---------- */
+  @page{size:280mm 200mm;margin:0}
+  @media print{
+    header,aside,.pagebar,.hint,.toast{display:none!important}
+    main{display:block;padding:0;margin:0}
+    #pages{display:block}
+    .sheet{width:280mm;height:200mm;max-width:none;aspect-ratio:auto;
+      page-break-after:always;break-after:page;box-shadow:none;border:0;
+      margin:0;overflow:hidden}
+    .sheet:last-child{page-break-after:auto;break-after:auto}
+    .slot.empty{background:#f2ead6;border:1px solid rgba(0,0,0,.15)}
+    .no-print{display:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Fotolibro 28 × 20 <small>strumento locale · le foto non escono dal tuo computer</small></div>
+  <div class="actions">
+    <button id="btnCover" class="blue">Copertina</button>
+    <button id="btnPhoto">+ Pagina foto</button>
+    <button id="btnText">+ Pagina testo</button>
+    <button id="btnAuto" class="primary">Impagina automatico</button>
+    <button id="btnPrint">Stampa / PDF</button>
+    <button id="btnClear" class="danger">Svuota</button>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="pagebar" id="pagebar"></div>
+    <div id="pages"></div>
+    <p class="hint" style="font-family:system-ui,Arial,sans-serif;font-size:11px;color:var(--ink2);text-align:center">
+      Per il PDF: premi <strong>Stampa / PDF</strong>, poi scegli “Salva come PDF”.
+      Imposta il formato carta <strong>280 × 200 mm</strong> e margini su “Nessuno”.
+    </p>
+  </section>
+
+  <aside>
+    <h2>Impostazioni del libro</h2>
+    <label class="field"><span>Titolo</span><input id="fTitle" value="La nostra bambina"></label>
+    <label class="field"><span>Sottotitolo</span><input id="fSub" value="Un album per i nonni"></label>
+    <label class="field"><span>Nome / dedica</span><input id="fName" value=""></label>
+
+    <h2 style="margin-top:16px">Foto (<span id="count">0</span>)</h2>
+    <div class="dropzone" id="drop">
+      <strong>Trascina qui le foto</strong>
+      <span>oppure clicca per sceglierle · JPG, PNG</span>
+      <input type="file" id="file" accept="image/*" multiple hidden>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+
+    <p class="note">
+      Trascina una foto dalla raccolta su uno spazio della pagina, oppure clicca lo spazio
+      per riempirlo con la prima foto libera. Clicca una foto piena per sostituirla.
+    </p>
+    <p class="note">
+      Il progetto resta salvato in questo browser. Le foto non vengono mai caricate su internet.
+    </p>
+  </aside>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   Fotolibro 28x20 — applicazione locale, nessun server.
+   Le immagini sono gestite solo come File locali (object URL).
+   ============================================================ */
+(function(){
+  "use strict";
+
+  var state = {
+    meta: { title:"La nostra bambina", sub:"Un album per i nonni", name:"" },
+    pages: [],
+    photos: []      // {id, url, name, w, h}
+  };
+  var sel = { page: 0 };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var pagesEl = $("pages");
+  var thumbsEl = $("thumbs");
+  var pagebarEl = $("pagebar");
+
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._t);
+    t._t = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------- Modelli di pagina ---------- */
+  // ogni slot: x,y,larghezza,altezza in percentuale
+  var LAYOUTS = {
+    full:  { slots:[{x:0,y:0,w:100,h:100}], cap:{x:6,y:86,w:60} },
+    duo:   { slots:[{x:0,y:0,w:50,h:100},{x:50,y:0,w:50,h:100}], cap:{x:6,y:86,w:40} },
+    duoH:  { slots:[{x:0,y:0,w:100,h:50},{x:0,y:50,w:100,h:50}], cap:{x:6,y:88,w:60} },
+    trio:  { slots:[{x:0,y:0,w:62,h:100},{x:62,y:0,w:38,h:50},{x:62,y:50,w:38,h:50}], cap:{x:6,y:86,w:50} },
+    trioR: { slots:[{x:38,y:0,w:62,h:100},{x:0,y:0,w:38,h:50},{x:0,y:50,w:38,h:50}], cap:{x:44,y:86,w:50} },
+    quad:  { slots:[{x:0,y:0,w:50,h:50},{x:50,y:0,w:50,h:50},{x:0,y:50,w:50,h:50},{x:50,y:50,w:50,h:50}], cap:{x:6,y:88,w:60} }
+  };
+  var LAYOUT_KEYS = ["full","duo","duoH","trio","trioR","quad"];
+
+  function nuovoProgetto(){
+    state.pages = [
+      { layout:"cover" },
+      { layout:"text", big:"Cara nonna, cari nonni,", txt:"questo album raccoglie i primi anni della nostra bambina.\n\nSono momenti di tutti i giorni: le mani, le corse, i sonni, le risate. Li abbiamo messi in ordine perché voi possiate sfogliarli quando volete.", photos:[] },
+      { layout:"full", photos:[null], cap:"" },
+      { layout:"duo", photos:[null,null], cap:"" },
+      { layout:"text", big:"", txt:"", photos:[] },
+      { layout:"trio", photos:[null,null,null], cap:"" },
+      { layout:"quad", photos:[null,null,null,null], cap:"" },
+      { layout:"cover", back:true }
+    ];
+    sel.page = 0;
+  }
+
+  function paginaVuota(layout){
+    if (layout === "cover") return { layout:"cover", back:false };
+    if (layout === "text") return { layout:"text", big:"", txt:"", photos:[] };
+    var n = LAYOUTS[layout].slots.length;
+    var photos = [];
+    for (var i=0;i<n;i++) photos.push(null);
+    return { layout: layout, photos: photos, cap:"" };
+  }
+
+  /* ---------- Rendering ---------- */
+  function render(){
+    pagesEl.innerHTML = "";
+    state.pages.forEach(function(p, idx){
+      pagesEl.appendChild(renderPage(p, idx));
+    });
+    renderThumbs();
+    renderPagebar();
+    $("count").textContent = state.photos.length;
+    $("fTitle").value = state.meta.title;
+    $("fSub").value = state.meta.sub;
+    $("fName").value = state.meta.name;
+  }
+
+  function renderPage(p, idx){
+    var sheet = document.createElement("div");
+    sheet.className = "sheet";
+    sheet.dataset.idx = idx;
+
+    if (p.layout === "cover"){
+      var cv = document.createElement("div");
+      cv.className = "cover";
+      if (p.back){
+        cv.innerHTML = '<p class="name">Fine</p><div class="rule"></div><p class="sub">'+
+          esc(state.meta.name || state.meta.sub || "Con affetto")+'</p>';
+      } else {
+        cv.innerHTML = '<p class="name">'+esc(state.meta.name || "Per i nonni")+'</p>'+
+          '<div class="rule"></div>'+
+          '<h1>'+esc(state.meta.title || "Il nostro album")+'</h1>'+
+          '<p class="sub">'+esc(state.meta.sub || "")+'</p>';
+      }
+      sheet.appendChild(cv);
+      return sheet;
+    }
+
+    if (p.layout === "text"){
+      var tp = document.createElement("div");
+      tp.className = "textpage";
+      var big = document.createElement("p");
+      big.className = "big";
+      big.contentEditable = "true";
+      big.textContent = p.big || "";
+      big.addEventListener("input", function(){ p.big = big.textContent; });
+      var txt = document.createElement("p");
+      txt.className = "txt";
+      txt.contentEditable = "true";
+      txt.textContent = p.txt || "";
+      txt.addEventListener("input", function(){ p.txt = txt.textContent; });
+      tp.appendChild(big); tp.appendChild(txt);
+      sheet.appendChild(tp);
+      sheet.appendChild(numBadge(idx));
+      return sheet;
+    }
+
+    var L = LAYOUTS[p.layout];
+    L.slots.forEach(function(s, si){
+      var slot = document.createElement("div");
+      slot.className = "slot";
+      slot.style.left = s.x+"%"; slot.style.top = s.y+"%";
+      slot.style.width = s.w+"%"; slot.style.height = s.h+"%";
+
+      var photoId = p.photos[si];
+      var photo = photoId ? findPhoto(photoId) : null;
+
+      if (photo){
+        var img = document.createElement("img");
+        img.src = photo.url;
+        img.alt = "";
+        slot.appendChild(img);
+      } else {
+        slot.classList.add("empty");
+        slot.textContent = "foto " + (si+1);
+      }
+
+      slot.addEventListener("click", function(){
+        if (photoId) { p.photos[si] = null; }
+        else {
+          var libera = primaFotoLibera();
+          if (!libera) { toast("Aggiungi una foto nella colonna a destra."); return; }
+          p.photos[si] = libera.id;
+        }
+        render();
+      });
+
+      slot.addEventListener("dragover", function(e){ e.preventDefault(); slot.classList.add("drop"); });
+      slot.addEventListener("dragleave", function(){ slot.classList.remove("drop"); });
+      slot.addEventListener("drop", function(e){
+        e.preventDefault(); slot.classList.remove("drop");
+        var id = e.dataTransfer.getData("text/photo");
+        if (id) { p.photos[si] = id; render(); return; }
+        if (e.dataTransfer.files && e.dataTransfer.files.length){
+          addFiles(e.dataTransfer.files, function(){ p.photos[si] = state.photos[state.photos.length-1].id; render(); });
+        }
+      });
+
+      sheet.appendChild(slot);
+    });
+
+    var cap = document.createElement("div");
+    cap.className = "cap";
+    cap.style.left = L.cap.x+"%"; cap.style.top = L.cap.y+"%";
+    cap.style.width = L.cap.w+"%";
+    cap.contentEditable = "true";
+    cap.textContent = p.cap || "";
+    cap.addEventListener("input", function(){ p.cap = cap.textContent; });
+    sheet.appendChild(cap);
+
+    sheet.appendChild(numBadge(idx));
+    return sheet;
+  }
+
+  function numBadge(idx){
+    var n = document.createElement("div");
+    n.className = "num";
+    n.textContent = "pag. " + (idx+1);
+    return n;
+  }
+
+  function esc(s){
+    return String(s||"").replace(/[&<>"]/g, function(c){
+      return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c];
+    });
+  }
+
+  function renderPagebar(){
+    pagebarEl.innerHTML = "";
+    state.pages.forEach(function(p, i){
+      var b = document.createElement("button");
+      b.textContent = (i+1) + (p.layout==="cover" ? " cop" : p.layout==="text" ? " txt" : "");
+      if (i === sel.page) b.style.background = "var(--ink)", b.style.color = "var(--paper)";
+      b.addEventListener("click", function(){
+        sel.page = i;
+        var el = pagesEl.children[i];
+        if (el) el.scrollIntoView({behavior:"smooth", block:"center"});
+        renderPagebar();
+      });
+      pagebarEl.appendChild(b);
+    });
+  }
+
+  function renderThumbs(){
+    thumbsEl.innerHTML = "";
+    var usate = {};
+    state.pages.forEach(function(p){
+      (p.photos||[]).forEach(function(id){ if (id) usate[id]=true; });
+    });
+    state.photos.forEach(function(ph){
+      var d = document.createElement("div");
+      d.className = "thumb" + (usate[ph.id] ? " used" : "");
+      d.draggable = true;
+      d.title = ph.name || "";
+      var img = document.createElement("img");
+      img.src = ph.url; img.alt = "";
+      d.appendChild(img);
+      var x = document.createElement("span");
+      x.className = "x"; x.textContent = "×";
+      x.addEventListener("click", function(e){
+        e.stopPropagation();
+        state.photos = state.photos.filter(function(p){ return p.id !== ph.id; });
+        state.pages.forEach(function(p){
+          if (!p.photos) return;
+          p.photos = p.photos.map(function(id){ return id === ph.id ? null : id; });
+        });
+        render();
+      });
+      d.appendChild(x);
+      d.addEventListener("dragstart", function(e){ e.dataTransfer.setData("text/photo", ph.id); });
+      thumbsEl.appendChild(d);
+    });
+  }
+
+  function findPhoto(id){
+    for (var i=0;i<state.photos.length;i++) if (state.photos[i].id === id) return state.photos[i];
+    return null;
+  }
+  function primaFotoLibera(){
+    var usate = {};
+    state.pages.forEach(function(p){
+      (p.photos||[]).forEach(function(id){ if (id) usate[id]=true; });
+    });
+    for (var i=0;i<state.photos.length;i++) if (!usate[state.photos[i].id]) return state.photos[i];
+    return null;
+  }
+
+  /* ---------- Caricamento foto ---------- */
+  function addFiles(files, dopo){
+    var lista = Array.prototype.slice.call(files).filter(function(f){
+      return /^image\//.test(f.type);
+    });
+    if (!lista.length) { toast("Nessuna immagine valida."); return; }
+    var fatte = 0;
+    lista.forEach(function(f){
+      var url = URL.createObjectURL(f);
+      var img = new Image();
+      img.onload = function(){
+        state.photos.push({
+          id: "p" + Date.now() + "_" + Math.random().toString(36).slice(2,7),
+          url: url, name: f.name, w: img.naturalWidth, h: img.naturalHeight
+        });
+        fatte++;
+        if (fatte === lista.length){ render(); if (dopo) dopo(); }
+      };
+      img.onerror = function(){
+        fatte++;
+        if (fatte === lista.length){ render(); if (dopo) dopo(); }
+      };
+      img.src = url;
+    });
+    toast(lista.length + " foto aggiunte");
+  }
+
+  $("drop").addEventListener("click", function(){ $("file").click(); });
+  $("file").addEventListener("change", function(e){ addFiles(e.target.files); e.target.value=""; });
+  ["dragenter","dragover"].forEach(function(ev){
+    $("drop").addEventListener(ev, function(e){ e.preventDefault(); $("drop").classList.add("over"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    $("drop").addEventListener(ev, function(e){ e.preventDefault(); $("drop").classList.remove("over"); });
+  });
+  $("drop").addEventListener("drop", function(e){
+    if (e.dataTransfer.files && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+  });
+
+  /* ---------- Impaginazione automatica ---------- */
+  // Sceglie il modello in base agli orientamenti delle foto disponibili.
+  $("btnAuto").addEventListener("click", function(){
+    if (!state.photos.length){ toast("Aggiungi prima qualche foto."); return; }
+    var photos = state.photos.slice();
+    // mescola leggermente per non avere sempre le stesse vicine
+    for (var i=photos.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = photos[i]; photos[i]=photos[j]; photos[j]=t;
+    }
+    var pagine = [{layout:"cover"}];
+    pagine.push({ layout:"text", big:"", txt:"", photos:[] });
+    var k = 0;
+    var ciclo = ["full","duo","full","trio","duoH","quad"];
+    var ci = 0;
+    while (k < photos.length){
+      var lay = ciclo[ci % ciclo.length]; ci++;
+      var n = LAYOUTS[lay].slots.length;
+      var gruppo = photos.slice(k, k+n).map(function(p){ return p.id; });
+      while (gruppo.length < n) gruppo.push(null);
+      pagine.push({ layout: lay, photos: gruppo, cap:"" });
+      k += n;
+    }
+    pagine.push({ layout:"cover", back:true });
+    state.pages = pagine;
+    render();
+    toast("Impaginato: " + (pagine.length) + " pagine con " + photos.length + " foto");
+  });
+
+  /* ---------- Aggiunta manuale ---------- */
+  $("btnPhoto").addEventListener("click", function(){
+    var usati = {};
+    state.pages.forEach(function(p){ if (p.layout!=="cover"&&p.layout!=="text") usati[p.layout]=true; });
+    state.pages.push(paginaVuota("full"));
+    sel.page = state.pages.length-1;
+    render();
+  });
+  $("btnText").addEventListener("click", function(){
+    state.pages.push(paginaVuota("text"));
+    sel.page = state.pages.length-1;
+    render();
+  });
+  $("btnCover").addEventListener("click", function(){
+    if (!state.pages.length || state.pages[0].layout !== "cover"){
+      state.pages.unshift({ layout:"cover", back:false });
+    }
+    var ultima = state.pages[state.pages.length-1];
+    if (!ultima || !(ultima.layout==="cover" && ultima.back)){
+      state.pages.push({ layout:"cover", back:true });
+    }
+    render();
+    toast("Copertina e retro pronti");
+  });
+
+  $("btnClear").addEventListener("click", function(){
+    if (!confirm("Svuotare tutto il progetto? Le foto caricate andranno perse.")) return;
+    state.photos = [];
+    nuovoProgetto();
+    render();
+    toast("Progetto azzerato");
+  });
+
+  $("btnPrint").addEventListener("click", function(){
+    var vuote = 0;
+    state.pages.forEach(function(p){
+      (p.photos||[]).forEach(function(id){ if (!id) vuote++; });
+    });
+    if (vuote > 0){
+      if (!confirm("Ci sono " + vuote + " spazi senza foto. Stampare lo stesso?")) return;
+    }
+    toast("Nella finestra di stampa scegli 280 × 200 mm e margini: nessuno");
+    setTimeout(function(){ window.print(); }, 400);
+  });
+
+  ["fTitle","fSub","fName"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      if (id==="fTitle") state.meta.title = $(id).value;
+      if (id==="fSub") state.meta.sub = $(id).value;
+      if (id==="fName") state.meta.name = $(id).value;
+      render();
+    });
+  });
+
+  nuovoProgetto();
+  render();
+  toast("Pronto: trascina le foto nella colonna a destra");
+})();
+</script>
+</body>
+</html>

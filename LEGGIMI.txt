@@ -1,0 +1,64 @@
+FOTOLIBRO 28 × 20 cm — STRUMENTO LOCALE
+======================================
+
+Un solo file: fotoalbum.html
+Nessuna installazione. Nessun server. Nessun account.
+Le foto NON escono dal tuo computer.
+
+------------------------------------------------------------
+COME SI USA
+------------------------------------------------------------
+1. Salva fotoalbum.html in una cartella sul PC (es. Documenti\Fotolibro)
+2. Doppio clic sul file: si apre nel browser (Chrome, Edge o Firefox)
+3. Nella colonna a destra, "Trascina qui le foto": aggiungi le immagini
+4. Premi "Impagina automatico": il libro si compone da solo
+5. Correggi a mano: trascina una foto su uno spazio, clicca per togliere,
+   scrivi le didascalie cliccandoci sopra
+6. Aggiungi pagine di testo con "+ Pagina testo" (si scrive direttamente)
+7. Premi "Stampa / PDF"
+
+------------------------------------------------------------
+PER OTTENERE IL PDF DA MANDARE IN TIPOGRAFIA
+------------------------------------------------------------
+Nella finestra di stampa del browser:
+- Destinazione: "Salva come PDF"
+- Formato carta: 280 × 200 mm (se non c'è, crea un formato personalizzato)
+- Margini: Nessuno
+- Scala: 100%
+- Attiva "Grafica di sfondo" (altrimenti lo sfondo avorio non si stampa)
+
+Ogni pagina del libro corrisponde a una pagina del PDF.
+
+------------------------------------------------------------
+PER LA TIPOGRAFIA — SPECIFICHE
+------------------------------------------------------------
+Formato chiuso:  280 × 200 mm (orizzontale)
+Pagine:          una facciata per foglio, senza segni di taglio
+Colore:          RGB (chiedere la conversione a CMYK alla tipografia)
+Carta consigliata: patinata opaca 170 g, copertina 300 g
+Rilegatura:      punto metallico o cucitura a filo refe
+Abbondanza:      chiedere se serve; il PDF non la include
+
+Per una stampa di qualità le foto devono avere:
+- almeno 2000 pixel sul lato lungo
+- file originali del telefono, NON screenshot e NON immagini da WhatsApp
+  (WhatsApp riduce la qualità e toglie i dati)
+
+------------------------------------------------------------
+PRIVACY
+------------------------------------------------------------
+- Le foto sono caricate solo nella memoria del browser: non partono
+- Il progetto si perde se chiudi il browser senza stampare: prima fai il PDF
+- Quando invii il PDF alla tipografia, chiedi per iscritto che cancellino
+  gli originali dopo la stampa e che non pubblichino nulla online
+- Non usare servizi con "galleria pubblica" per le bozze
+
+------------------------------------------------------------
+COSA MANCA (e come si aggiunge)
+------------------------------------------------------------
+- Ritaglio manuale della foto dentro lo spazio (oggi si adatta da sola
+  ritagliando al centro). Per ora: scegli foto con il soggetto al centro.
+- Salvataggio del progetto tra una sessione e l'altra.
+  Per ora: fai il PDF prima di chiudere.
+
+Versilia Watt — per uso familiare
