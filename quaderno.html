@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quaderno di lavoro — Versilia Watt</title>
+<style>
+  :root{
+    --paper:#faf5e8; --paper2:#f2ead6; --ink:#2b211a; --ink2:#574a3f;
+    --line:#cdbf9f; --leaf:#566b3f; --accent:#a31d1f; --blue:#1B4B8F; --gold:#c08a2e;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#e6ddc6;color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif}
+  header{position:sticky;top:0;z-index:20;background:var(--paper2);
+    border-bottom:2px solid var(--ink);padding:8px 14px;display:flex;flex-wrap:wrap;
+    gap:10px;align-items:center;justify-content:space-between}
+  .brand{font-size:17px;font-weight:700}
+  .brand small{display:block;font-family:system-ui,Arial,sans-serif;font-size:9.5px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+  .actions{display:flex;gap:6px;flex-wrap:wrap}
+  button{font-family:system-ui,Arial,sans-serif;font-size:10.5px;font-weight:600;
+    letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;cursor:pointer;
+    border:1px solid var(--ink);background:transparent;color:var(--ink);transition:.15s}
+  button:hover{background:var(--ink);color:var(--paper)}
+  button.primary{background:var(--leaf);border-color:var(--leaf);color:#fff}
+  button.primary:hover{background:#3d4d2c}
+  button.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+  button.blue:hover{background:#153a70}
+  button.danger{border-color:var(--accent);color:var(--accent)}
+  button.danger:hover{background:var(--accent);color:#fff}
+
+  main{display:grid;grid-template-columns:230px 1fr;gap:0;height:calc(100vh - 57px)}
+  @media(max-width:820px){main{grid-template-columns:1fr;height:auto}}
+
+  nav{border-right:1px solid var(--line);background:var(--paper2);padding:12px 8px;
+    overflow:auto}
+  nav h2{font-family:system-ui,Arial,sans-serif;font-size:9px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink2);margin:12px 6px 6px}
+  nav button{display:block;width:100%;text-align:left;border:0;padding:8px 10px;
+    font-size:11px;letter-spacing:.04em;text-transform:none;background:transparent;
+    border-left:3px solid transparent}
+  nav button:hover{background:rgba(43,33,26,.06);color:var(--ink)}
+  nav button.active{background:var(--paper);border-left-color:var(--leaf);font-weight:700}
+  nav .count{float:right;font-family:system-ui,Arial,sans-serif;font-size:9px;
+    color:var(--ink2);opacity:.8}
+
+  section{padding:18px 22px;overflow:auto}
+  .sheet{max-width:760px;margin:0 auto;background:var(--paper);
+    border:1px solid var(--line);padding:22px 26px 26px;
+    box-shadow:0 14px 34px -22px rgba(43,33,26,.5)}
+  .sheet h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+  .sheet .sub{font-style:italic;color:var(--ink2);font-size:13px;margin:0 0 14px}
+  .rule{height:3px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);
+    margin:12px 0 16px}
+  textarea{width:100%;border:0;background:transparent;resize:vertical;
+    font-family:Georgia,serif;font-size:15px;line-height:1.6;color:var(--ink);
+    min-height:58vh;outline:none}
+  textarea::placeholder{color:rgba(87,74,63,.45);font-style:italic}
+  .meta{display:flex;justify-content:space-between;font-family:system-ui,Arial,sans-serif;
+    font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);
+    margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+  .warn{border-left:3px solid var(--gold);background:rgba(192,138,46,.08);
+    padding:8px 10px;font-size:12px;line-height:1.5;margin:10px 0;font-family:system-ui,Arial,sans-serif}
+  .danger-note{border-left:3px solid var(--accent);background:rgba(163,29,31,.06);
+    padding:8px 10px;font-size:12px;line-height:1.5;margin:10px 0;font-family:system-ui,Arial,sans-serif}
+  .ok{border-left:3px solid var(--leaf);background:rgba(86,107,63,.07);
+    padding:8px 10px;font-size:12px;line-height:1.5;margin:10px 0;font-family:system-ui,Arial,sans-serif}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+    background:var(--ink);color:var(--paper);padding:10px 16px;
+    font-family:system-ui,Arial,sans-serif;font-size:12px;z-index:100;opacity:0;
+    pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+  .toast.show{opacity:1}
+  @media print{
+    header,nav,.meta,.toast{display:none!important}
+    html,body{background:#fff}
+    main{display:block;height:auto}
+    section{padding:0;overflow:visible}
+    .sheet{border:0;box-shadow:none;max-width:none;padding:0}
+    textarea{min-height:auto;height:auto;overflow:visible;font-size:12pt}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Quaderno di lavoro — Versilia Watt
+    <small>salvato su questo computer · nessun dato inviato in rete</small>
+  </div>
+  <div class="actions">
+    <button id="btnCopy" class="primary">Copia tutto</button>
+    <button id="btnTxt">Scarica .txt</button>
+    <button id="btnPrint" class="blue">Stampa / PDF</button>
+    <button id="btnReset" class="danger">Azzera</button>
+  </div>
+</header>
+
+<main>
+  <nav id="nav"></nav>
+  <section>
+    <div class="sheet">
+      <h1 id="titolo">—</h1>
+      <p class="sub" id="sottotitolo">—</p>
+      <div class="rule"></div>
+      <textarea id="area" spellcheck="true" placeholder="Scrivi qui…"></textarea>
+      <div class="meta">
+        <span id="conteggio">0 parole</span>
+        <span id="salvato">salvataggio automatico</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var CHIAVE = "versilia-quaderno-v1";
+
+  /* ---------- Contenuti iniziali: stato del progetto al 2 dicembre ---------- */
+  var SEZIONI = [
+    {
+      id: "stato",
+      titolo: "1. Stato del progetto",
+      sub: "Cosa è fatto e cosa manca — aggiorna questa pagina a ogni sessione",
+      testo:
+"GIORNALE VERSILIA WATT (CER di Camaiore)\n\n" +
+"ONLINE E FUNZIONANTE\n" +
+"· Due siti gemelli: versiliawatt.vercel.app e versilia-watt2.vercel.app\n" +
+"· Versione 6 del codice, 29 articoli, 14 facciate sfogliabili\n" +
+"· Lente di lettura al passaggio del mouse\n" +
+"· Zoom pagine 100–250%\n" +
+"· Redazione con password: articoli (bozze/pubblicati) + pagine del sito\n" +
+"· Iscrizione soci con password cifrata\n" +
+"· Pagina /statuto con 11 articoli\n" +
+"· Pagine /fotovoltaico, /nasce-la-cer, /carica, /codice, /download, /stampa\n" +
+"· Database Neon: 4 tabelle (articles, comments, members, pages), 29 articoli, 8 pagine\n" +
+"· Codice su GitHub in due repository: versiliawatt e versilia-watt-definitivo (85 file)\n\n" +
+"DA FARE\n" +
+"· Facciata 2: sostituire i testi di esempio con il comunicato del Comune\n" +
+"· Facciata 14: è vuota\n" +
+"· Cambiare la password della redazione (oggi è versilia2026)\n" +
+"· Revocare i token GitHub usati\n" +
+"· Verificare o sostituire gli articoli inventati prima di farli leggere ai soci\n\n" +
+"FOTOLIBRO\n" +
+"· Strumento pronto: raw.githubusercontent.com/alessandrodelmedico3-art/fotolibro/main/fotoalbum.html\n" +
+"· Formato 280 × 200 mm orizzontale, una facciata per foglio\n" +
+"· Da comporre: un libro per i nonni materni, uno per i paterni"
+    },
+    {
+      id: "accessi",
+      titolo: "2. Accessi e credenziali",
+      sub: "Attenzione: questo file è in chiaro sul tuo computer",
+      avviso: "danger",
+      testo:
+"Attenzione: il contenuto di questa pagina resta in chiaro nel browser.\n" +
+"Non scrivere qui password che usi anche altrove. Meglio: indica solo DOVE si trovano.\n\n" +
+"GIORNALE\n" +
+"· Pannello redazione: pulsante in alto a destra, password impostata con la variabile\n" +
+"  REDAZIONE_PASSWORD su Vercel (quella predefinita era versilia2026: da cambiare)\n" +
+"· Database Neon: la stringa di connessione è nelle variabili d'ambiente di Vercel\n" +
+"  (Settings → Environment Variables → DATABASE_URL)\n" +
+"· GitHub: repository versiliawatt e versilia-watt-definitivo\n" +
+"· Vercel: progetto versiliawatt (e la copia versilia-watt2)\n" +
+"· Dominio (da comprare): da intestare all'associazione, non al coordinatore\n\n" +
+"TOKEN GITHUB\n" +
+"· Un token = una chiave. Meglio Fine-grained, su un solo repository, scadenza breve.\n" +
+"· Dopo ogni uso: revocare da GitHub → Settings → Developer settings → Tokens\n" +
+"· Mai incollare un token in una chat pubblica o in uno screenshot"
+    },
+    {
+      id: "testi",
+      titolo: "3. Testi pronti da incollare",
+      sub: "Facciata 2 — La CER: copia nel pannello, poi pubblica",
+      testo:
+"ARTICOLO 1 — apertura (spunta «In evidenza»)\n" +
+"TITOLO: Nasce ufficialmente la Comunità Energetica Rinnovabile di Camaiore\n" +
+"SOTTOTITOLO: Sottoscritto l'atto dai soci fondatori. Rimangono aperte le adesioni gratuite: già 50 le domande protocollate.\n" +
+"SEZIONE: La CER · PAGINA: 2\n\n" +
+"CONTENUTO:\n" +
+"È ufficialmente nata la Comunità Energetica Rinnovabile di Camaiore. Negli scorsi giorni, in Municipio, è stato formalmente sottoscritto l'atto di fondazione ufficiale della CER Camaiore: uno strumento che rivoluzionerà la gestione e il consumo dell'energia elettrica sul territorio comunale, con vantaggi per tutti i membri.\n\n" +
+"I soci fondatori della CER sono il Sindaco, la Pluriservizi Camaiore SpA, la Misericordia di Capezzano Pianore, l'Associazione Balneari Lido di Camaiore, l'Associazione Albergatori Lido di Camaiore e una rappresentanza di privati cittadini.\n\n" +
+"Insieme all'atto di fondazione, è stato nominato il Consiglio Direttivo che guiderà le attività della CER Camaiore. Il Presidente sarà Nicola Raffaelli, suo vice Paolo Pardini: due cittadini esperti in materia che sapranno dare un contributo notevole all'iniziativa.\n\n" +
+"Da adesso, è quindi possibile chiedere il modulo di adesione (che rimane ovviamente gratuita) all'Associazione. L'adesione permetterà fin da subito ai membri (sia cittadini che imprese) di partecipare ai bandi e ai canali di finanziamento attualmente aperti, dedicati appunto ai membri delle CER.\n\n" +
+"Per richiedere l'adesione alla CER Camaiore è necessario inviare una mail a cercamaiore@gmail.com, richiedendo la modulistica necessaria.\n\n" +
+"— ARTICOLO 2 —\n" +
+"TITOLO: Che cos'è una comunità energetica rinnovabile\n" +
+"SOTTOTITOLO: Una definizione semplice, senza gergo, con un esempio concreto e i numeri di un condominio di Camaiore.\n\n" +
+"CONTENUTO:\n" +
+"Una comunità energetica rinnovabile è un'associazione tra cittadini, imprese ed enti locali che producono, consumano e condividono energia rinnovabile prodotta sul proprio territorio.\n\n" +
+"Il punto di partenza è sempre un impianto. Può essere sul tetto di una casa, di una bottega, di una scuola o di un capannone. Il punto di arrivo è un gruppo di utenze che consumano quella produzione nel momento stesso in cui viene generata.\n\n" +
+"L'esempio che usiamo spesso è quello di un condominio di sei unità immobiliari a Capezzano Pianore: sul tetto c'è un impianto da 12 chilowatt, di giorno gli abitanti sono al lavoro e consumano poco, a mezzogiorno la lavanderia e la bottega al piano terra consumano molto. Quell'energia non deve percorrere chilometri: viene condivisa localmente e il GSE riconosce alla comunità un incentivo su ogni chilowattora condiviso.\n\n" +
+"La parte più interessante non è però il conto economico: è che i soci cominciano a guardare i propri consumi in modo diverso. Spostare l'uso della lavatrice a mezzogiorno cambia il risultato della comunità. È così che nasce una consapevolezza energetica collettiva."
+    },
+    {
+      id: "fotolibro",
+      titolo: "4. Fotolibro 28 × 20",
+      sub: "Come si compone e cosa chiedere alla tipografia",
+      testo:
+"STRUMENTO\n" +
+"· Scarica fotoalbum.html da raw.githubusercontent.com/alessandrodelmedico3-art/fotolibro/main/fotoalbum.html\n" +
+"· Salvalo sul PC, doppio clic: si apre nel browser\n" +
+"· Trascina le foto, premi «Impagina automatico», correggi, «Stampa / PDF»\n" +
+"· Le foto non escono dal computer: nessun upload, nessun account\n\n" +
+"IMPOSTAZIONI DI STAMPA\n" +
+"· Destinazione: Salva come PDF\n" +
+"· Formato carta: 280 × 200 mm\n" +
+"· Margini: Nessuno · Scala: 100%\n" +
+"· Attiva «Grafica di sfondo»\n\n" +
+"PER LA TIPOGRAFIA\n" +
+"· Formato chiuso 280 × 200 mm, una facciata per foglio\n" +
+"· RGB da convertire in CMYK\n" +
+"· Patinata opaca 170 g, copertina 300 g\n" +
+"· Rilegatura punto metallico o filo refe\n" +
+"· Foto: almeno 2000 px sul lato lungo, originali del telefono\n" +
+"· NON usare immagini passate da WhatsApp (sono già compresse)\n\n" +
+"PRIVACY\n" +
+"· Nessuna galleria online per le bozze\n" +
+"· Consegna i file di persona o con link protetto da password\n" +
+"· Chiedi per iscritto che cancellino gli originali dopo la stampa\n" +
+"· Conserva tu il PDF e le foto su un disco esterno\n\n" +
+"DA COMPORRE\n" +
+"· Libro per i nonni materni\n" +
+"· Libro per i nonni paterni\n" +
+"· Prima di chiudere il browser fai il PDF: il progetto non si salva"
+    },
+    {
+      id: "note",
+      titolo: "5. Appunti liberi",
+      sub: "Idee, domande, cose da ricordare",
+      testo:
+"Idee per il giornale:\n\n\n\n" +
+"Cose da chiedere all'assistente:\n\n\n\n" +
+"Da verificare con il coordinatore:\n\n\n\n"
+    }
+  ];
+
+  /* ---------- Stato ---------- */
+  var dati = {};
+  function carica(){
+    try{
+      var raw = localStorage.getItem(CHIAVE);
+      if (raw) dati = JSON.parse(raw) || {};
+    }catch(e){ dati = {}; }
+    SEZIONI.forEach(function(s){
+      if (typeof dati[s.id] !== "string") dati[s.id] = s.testo;
+    });
+  }
+  function salva(){
+    try{ localStorage.setItem(CHIAVE, JSON.stringify(dati)); }catch(e){}
+    var ora = new Date();
+    $("salvato").textContent = "salvato alle " +
+      String(ora.getHours()).padStart(2,"0") + ":" + String(ora.getMinutes()).padStart(2,"0");
+  }
+
+  var attiva = SEZIONI[0].id;
+
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._t);
+    t._t = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+
+  function conta(testo){
+    var parole = testo.trim() ? testo.trim().split(/\s+/).length : 0;
+    return parole + " parole · " + testo.length + " caratteri";
+  }
+
+  function renderNav(){
+    var nav = $("nav");
+    nav.innerHTML = "";
+    var h = document.createElement("h2");
+    h.textContent = "Sezioni";
+    nav.appendChild(h);
+    SEZIONI.forEach(function(s){
+      var b = document.createElement("button");
+      b.className = (s.id === attiva ? "active" : "");
+      var c = document.createElement("span");
+      c.className = "count";
+      c.textContent = (dati[s.id] || "").trim().length;
+      b.appendChild(c);
+      b.appendChild(document.createTextNode(s.titolo.replace(/^\d+\.\s*/, "")));
+      b.addEventListener("click", function(){ attiva = s.id; render(); });
+      nav.appendChild(b);
+    });
+    var nota = document.createElement("h2");
+    nota.textContent = "Suggerimento";
+    nav.appendChild(nota);
+    var p = document.createElement("p");
+    p.style.cssText = "font-family:system-ui,Arial,sans-serif;font-size:10.5px;line-height:1.5;color:var(--ink2);padding:0 8px";
+    p.textContent = "Prima di chiudere, premi «Scarica .txt»: è la copia che incolli nella chat per riprendere il lavoro.";
+    nav.appendChild(p);
+  }
+
+  function render(){
+    var s = SEZIONI.filter(function(x){ return x.id === attiva; })[0] || SEZIONI[0];
+    $("titolo").textContent = s.titolo;
+    $("sottotitolo").textContent = s.sub;
+    var area = $("area");
+    area.value = dati[s.id] || "";
+    $("conteggio").textContent = conta(area.value);
+    renderNav();
+  }
+
+  $("area").addEventListener("input", function(){
+    dati[attiva] = $("area").value;
+    $("conteggio").textContent = conta($("area").value);
+    salva();
+    renderNav();
+  });
+
+  function tuttoIlTesto(){
+    return SEZIONI.map(function(s){
+      return "==== " + s.titolo.toUpperCase() + " ====\n\n" + (dati[s.id] || "") + "\n";
+    }).join("\n");
+  }
+
+  $("btnCopy").addEventListener("click", function(){
+    var testo = tuttoIlTesto();
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(testo).then(function(){
+        toast("Quaderno copiato: incollalo nella chat");
+      }).catch(function(){
+        toast("Copia non riuscita: usa «Scarica .txt»");
+      });
+    } else {
+      var a = $("area");
+      a.value = testo; a.select();
+      document.execCommand("copy");
+      render();
+      toast("Copiato negli appunti");
+    }
+  });
+
+  $("btnTxt").addEventListener("click", function(){
+    var blob = new Blob([tuttoIlTesto()], {type:"text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "quaderno-versilia-watt.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+    toast("Scaricato quaderno-versilia-watt.txt");
+  });
+
+  $("btnPrint").addEventListener("click", function(){
+    var area = $("area");
+    var salvatoValore = area.value;
+    area.value = tuttoIlTesto();
+    area.style.height = "auto";
+    area.style.height = area.scrollHeight + "px";
+    setTimeout(function(){
+      window.print();
+      area.value = salvatoValore;
+      area.style.height = "";
+    }, 200);
+  });
+
+  $("btnReset").addEventListener("click", function(){
+    if (!confirm("Riportare il quaderno ai testi iniziali? Le tue modifiche andranno perse.")) return;
+    localStorage.removeItem(CHIAVE);
+    dati = {};
+    carica();
+    render();
+    salva();
+    toast("Quaderno ripristinato");
+  });
+
+  window.addEventListener("beforeunload", salva);
+
+  carica();
+  render();
+  salva();
+})();
+</script>
+</body>
+</html>

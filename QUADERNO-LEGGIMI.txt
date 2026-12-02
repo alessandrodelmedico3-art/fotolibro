@@ -1,0 +1,20 @@
+QUADERNO DI LAVORO — Versilia Watt
+================================
+
+Un file unico. Nessuna installazione. Nessun dato inviato in rete.
+
+COME SI USA
+1. Salva quaderno.html in una cartella sul PC
+2. Doppio clic: si apre nel browser
+3. Cinque sezioni: stato del progetto, accessi, testi pronti, fotolibro, appunti
+4. Scrivi: il salvataggio è automatico in questo browser
+
+PER RIPRENDERE IL LAVORO CON L'ASSISTENTE
+· Premi «Scarica .txt»: ottieni un file con tutte le sezioni
+· Apri una chat e incolla quel testo
+· In trenta secondi si riparte, senza dover ricostruire nulla
+
+ATTENZIONE
+· Il contenuto resta in chiaro nel browser del tuo computer
+· Non scrivere password che usi anche altrove
+· Per una copia cartacea: «Stampa / PDF»
